@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "nyx_eclipse",
+  "version": "${version}",
+  "name": "Nyx's Eclipse",
+  "description": "A god-rivaling relic of the shadow assassins: Shadowstep Execution, Total Eclipse and the Veil of Night.",
+  "authors": ["tensquaredmc10-cmd"],
+  "license": "MIT",
+  "icon": "assets/nyx_eclipse/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.tensquared.nyxeclipse.NyxEclipseMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

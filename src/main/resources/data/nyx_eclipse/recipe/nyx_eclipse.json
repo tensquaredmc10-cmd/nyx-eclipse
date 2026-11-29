@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ESE",
+    "NDN",
+    "ESE"
+  ],
+  "key": {
+    "E": "minecraft:echo_shard",
+    "S": "minecraft:nether_star",
+    "N": "minecraft:netherite_ingot",
+    "D": "minecraft:dragon_egg"
+  },
+  "result": {
+    "id": "nyx_eclipse:nyx_eclipse",
+    "count": 1
+  }
+}
