@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "nightfall_kit:item/mirage_pendant"
+    "layer0": "nightfall_kit:item/raven_mask"
   }
 }

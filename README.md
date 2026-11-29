@@ -43,9 +43,9 @@ Shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fabric
 |---|---|---|
 | **Shadow Cloak** | Back | The lower your health, the faster you move and the harder you hit (up to +100% speed and +150% melee damage near death) |
 | **Grappling Hook** | Held item (either hand) | Right-click: hook a block or entity up to 48 blocks away and get pulled to it. Keeps your current momentum and doesn't reset fall distance, so hold it in your offhand with a mace in your main hand to combo into a smash. Sneak + right-click an entity to drag it to you; right-click again to let go. No cooldown |
-| **Assassin's Mask** | Face | Every kill: invisible for 3 s, Speed II, heal 2 hearts |
+| **Raven Mask** | Face | In the air, tap sneak to dash where you look. Adds to your momentum, doesn't reset fall distance. One dash per jump, recharges on landing |
 | **Shadowmeld Ring** | Ring | Crouch and stay still for 1.5 s: you turn invisible and mobs within 24 blocks lose track of you. Moving or standing up breaks it |
 | **Hollow Steps** | Shoes | Step up full blocks, +25% speed, no fall damage |
-| **Mirage Pendant** | Necklace | When something hits you in melee, you blink behind it, facing its back. 4 s cooldown |
+| **Bloodfang Pendant** | Necklace | Melee hits heal you for 25% of the damage dealt |
 
 All are in the Creative "Tools & Utilities" tab and have survival recipes (see `nightfall-kit/src/main/resources/data/nightfall_kit/recipe/`).
