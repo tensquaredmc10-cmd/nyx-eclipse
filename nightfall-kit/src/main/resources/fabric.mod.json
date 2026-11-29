@@ -3,14 +3,13 @@
   "id": "nightfall_kit",
   "version": "${version}",
   "name": "Nightfall Kit",
-  "description": "Shadow-assassin artifacts for Trinkets: Shadow Cloak, Grappling Hook, Assassin's Mask, Shadowmeld Ring, Hollow Steps and Eye of Nyx.",
+  "description": "Shadow-assassin artifacts for Trinkets: Shadow Cloak, Grappling Hook, Assassin's Mask, Shadowmeld Ring, Hollow Steps and Mirage Pendant.",
   "authors": ["tensquaredmc10-cmd"],
   "license": "MIT",
   "icon": "assets/nightfall_kit/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.tensquared.nightfall.NightfallKit"],
-    "client": ["com.tensquared.nightfall.client.NightfallKitClient"]
+    "main": ["com.tensquared.nightfall.NightfallKit"]
   },
   "depends": {
     "fabricloader": ">=0.18.4",

@@ -6,8 +6,8 @@ import java.util.UUID;
 
 import org.jspecify.annotations.Nullable;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -23,15 +23,18 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Grappling Hook (glove slot), fired with the Grapple key (default G).
- * - Aim at a block or entity: you are reeled toward it.
- * - Hold sneak while firing at an entity: you yank the entity to you instead.
- * - Press the key again while flying to let go.
+ * Grappling Hook (held item, right-click, no cooldown).
+ * - Aim at a block or entity: you are reeled toward it. Your current momentum is kept and added to the pull,
+ *   and your fall distance is NOT reset, so you can chain it into a mace smash.
+ * - Sneak + right-click an entity: you yank the entity to you instead.
+ * - Right-click again while flying to let go (you keep all your speed).
  */
 public final class GrapplingHook {
 	public static final double RANGE = 48.0;
 	public static final int MAX_PULL_TICKS = 50;
-	public static final double PULL_SPEED = 2.2;
+	public static final double PULL_ACCEL = 0.55;     // speed added toward the anchor each tick
+	public static final double MAX_SPEED = 3.2;       // cap so you don't fly into orbit
+	public static final double YANK_SPEED = 1.8;
 
 	private record Pull(UUID player, ServerLevel level, @Nullable Entity anchorEntity, Vec3 anchorPoint, boolean yankTarget, int startTick) {}
 
@@ -41,11 +44,6 @@ public final class GrapplingHook {
 
 	/** Called on the server when the player presses the Grapple key. */
 	public static void fire(ServerPlayer player) {
-		if (!ArtifactItem.isWearing(player, NightfallKit.GRAPPLING_HOOK)) {
-			player.sendOverlayMessage(Component.literal("Equip the Grappling Hook in a glove slot first").withStyle(ChatFormatting.GRAY));
-			return;
-		}
-
 		// Second press while hooked = release.
 		if (ACTIVE.removeIf(p -> p.player().equals(player.getUUID()))) {
 			return;
@@ -118,23 +116,22 @@ public final class GrapplingHook {
 				// Drag the target to the player.
 				Vec3 toPlayer = hand.subtract(anchor);
 				if (toPlayer.length() < 2.0) return true;
-				anchorEntity.setDeltaMovement(toPlayer.normalize().scale(PULL_SPEED * 0.8).add(0, 0.1, 0));
+				anchorEntity.setDeltaMovement(toPlayer.normalize().scale(YANK_SPEED).add(0, 0.1, 0));
 				anchorEntity.hurtMarked = true;
 				if (anchorEntity instanceof LivingEntity living) living.resetFallDistance();
 				return false;
 			}
 
-			// Reel the player toward the anchor.
+			// Reel the player toward the anchor, ADDING to the momentum they already have.
 			Vec3 toAnchor = anchor.subtract(player.position());
 			if (toAnchor.length() < 1.8) {
-				player.setDeltaMovement(player.getDeltaMovement().scale(0.2));
-				player.hurtMarked = true;
-				return true;
+				return true; // arrive and let go: keep every bit of speed (great for a mace smash)
 			}
-			Vec3 velocity = toAnchor.normalize().scale(PULL_SPEED).add(0, 0.08, 0);
+			Vec3 velocity = player.getDeltaMovement().add(toAnchor.normalize().scale(PULL_ACCEL));
+			if (velocity.length() > MAX_SPEED) velocity = velocity.normalize().scale(MAX_SPEED);
 			player.setDeltaMovement(velocity);
 			player.hurtMarked = true;
-			player.resetFallDistance();
+			// Fall distance is intentionally left alone so mace damage still builds up.
 			return false;
 		});
 	}

@@ -37,15 +37,15 @@ Note: the crater deletes blocks outright, so chests caught in it lose their cont
 
 # Nightfall Kit (in `nightfall-kit/`)
 
-Six shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fabric API and Trinkets Updated 4.0+ for 26.1.
+Shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fabric API and Trinkets Updated 4.0+ for 26.1.
 
 | Artifact | Slot | Effect |
 |---|---|---|
 | **Shadow Cloak** | Back | The lower your health, the faster you move and the harder you hit (up to +100% speed and +150% melee damage near death) |
-| **Grappling Hook** | Glove | Press **G**: hook a block or entity up to 48 blocks away and get reeled to it. Sneak + G on an entity drags it to you. G again lets go. No cooldown |
-| **Assassin's Mask** | Face | Melee hits from behind deal 3x damage |
+| **Grappling Hook** | Held item (either hand) | Right-click: hook a block or entity up to 48 blocks away and get pulled to it. Keeps your current momentum and doesn't reset fall distance, so hold it in your offhand with a mace in your main hand to combo into a smash. Sneak + right-click an entity to drag it to you; right-click again to let go. No cooldown |
+| **Assassin's Mask** | Face | Every kill: invisible for 3 s, Speed II, heal 2 hearts |
 | **Shadowmeld Ring** | Ring | Crouch and stay still for 1.5 s: you turn invisible and mobs within 24 blocks lose track of you. Moving or standing up breaks it |
 | **Hollow Steps** | Shoes | Step up full blocks, +25% speed, no fall damage |
-| **Eye of Nyx** | Necklace | Everything within 48 blocks glows through walls; action bar tracks the nearest player with an arrow |
+| **Mirage Pendant** | Necklace | When something hits you in melee, you blink behind it, facing its back. 4 s cooldown |
 
 All are in the Creative "Tools & Utilities" tab and have survival recipes (see `nightfall-kit/src/main/resources/data/nightfall_kit/recipe/`).
