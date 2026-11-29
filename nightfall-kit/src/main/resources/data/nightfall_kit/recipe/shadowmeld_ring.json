@@ -9,10 +9,10 @@
   "key": {
     "G": "minecraft:gold_ingot",
     "E": "minecraft:echo_shard",
-    "T": "minecraft:totem_of_undying"
+    "T": "minecraft:ink_sac"
   },
   "result": {
-    "id": "nightfall_kit:eclipse_ward",
+    "id": "nightfall_kit:shadowmeld_ring",
     "count": 1
   }
 }

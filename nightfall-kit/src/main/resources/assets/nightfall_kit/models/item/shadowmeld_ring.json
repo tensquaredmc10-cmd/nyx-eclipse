@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "nightfall_kit:item/eclipse_ward"
+    "layer0": "nightfall_kit:item/shadowmeld_ring"
   }
 }

@@ -42,9 +42,9 @@ Six shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fa
 | Artifact | Slot | Effect |
 |---|---|---|
 | **Shadow Cloak** | Back | The lower your health, the faster you move and the harder you hit (up to +100% speed and +150% melee damage near death) |
-| **Grappling Hook** | Glove | Press **G**: hook a block or entity up to 48 blocks away and get reeled to it. Sneak + G on an entity drags it to you. G again lets go |
+| **Grappling Hook** | Glove | Press **G**: hook a block or entity up to 48 blocks away and get reeled to it. Sneak + G on an entity drags it to you. G again lets go. No cooldown |
 | **Assassin's Mask** | Face | Melee hits from behind deal 3x damage |
-| **Eclipse Ward** | Ring | Instead of dying: full heal, invisibility, Resistance V, nearby enemies blinded. Recharges in 90 s |
+| **Shadowmeld Ring** | Ring | Crouch and stay still for 1.5 s: you turn invisible and mobs within 24 blocks lose track of you. Moving or standing up breaks it |
 | **Hollow Steps** | Shoes | Step up full blocks, +25% speed, no fall damage |
 | **Eye of Nyx** | Necklace | Everything within 48 blocks glows through walls; action bar tracks the nearest player with an arrow |
 

@@ -21,14 +21,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.core.component.DataComponents;
@@ -46,12 +43,11 @@ public class NightfallKit implements ModInitializer {
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static final float BACKSTAB_MULTIPLIER = 3.0F;
-	public static final int WARD_COOLDOWN_TICKS = 20 * 90; // 90 s
 
 	public static Item SHADOW_CLOAK;
 	public static Item GRAPPLING_HOOK;
 	public static Item ASSASSINS_MASK;
-	public static Item ECLIPSE_WARD;
+	public static Item SHADOWMELD_RING;
 	public static Item HOLLOW_STEPS;
 	public static Item EYE_OF_NYX;
 
@@ -68,8 +64,8 @@ public class NightfallKit implements ModInitializer {
 				"Press G: hook a block or entity and fly to it.", "Sneak + G on an entity: drag it to you. G again: let go.");
 		ASSASSINS_MASK = register("assassins_mask", ArtifactItem::new, "Face",
 				"Melee hits from behind deal triple damage.", "");
-		ECLIPSE_WARD = register("eclipse_ward", ArtifactItem::new, "Ring",
-				"Cheat death: full heal and vanish instead of dying.", "Recharges in 90 seconds.");
+		SHADOWMELD_RING = register("shadowmeld_ring", ShadowmeldRingItem::new, "Ring",
+				"Crouch and stay still to melt into the shadows:", "invisible, and nearby mobs lose track of you.");
 		HOLLOW_STEPS = register("hollow_steps", HollowStepsItem::new, "Shoes",
 				"Step up full blocks, move 25% faster,", "never take fall damage.");
 		EYE_OF_NYX = register("eye_of_nyx", EyeOfNyxItem::new, "Necklace",
@@ -89,7 +85,6 @@ public class NightfallKit implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(GrapplingHook::tick);
 
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(NightfallKit::allowDamage);
-		ServerLivingEntityEvents.ALLOW_DEATH.register(NightfallKit::allowDeath);
 	}
 
 	private static Item register(String name, Function<Item.Properties, Item> factory, String slot, String line1, String line2) {
@@ -141,37 +136,5 @@ public class NightfallKit implements ModInitializer {
 		level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0F, 0.6F);
 		player.sendOverlayMessage(Component.literal("✦ Backstab ✦").withStyle(ChatFormatting.DARK_RED));
 		return false; // the boosted hit replaced the normal one
-	}
-
-	// ------------------------------------------------------------------
-	// Eclipse Ward (cheat death)
-	// ------------------------------------------------------------------
-	private static boolean allowDeath(LivingEntity entity, DamageSource source, float amount) {
-		if (!(entity instanceof ServerPlayer player)) return true;
-		if (!ArtifactItem.isWearing(player, ECLIPSE_WARD)) return true;
-
-		ItemStack wardStack = new ItemStack(ECLIPSE_WARD);
-		if (player.getCooldowns().isOnCooldown(wardStack)) return true;
-
-		ServerLevel level = (ServerLevel) player.level();
-		player.setHealth(player.getMaxHealth());
-		player.removeAllEffects();
-		player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 100, 0));
-		player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 4));
-		player.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 2));
-		player.resetFallDistance();
-		player.getCooldowns().addCooldown(wardStack, WARD_COOLDOWN_TICKS);
-
-		level.sendParticles(ParticleTypes.LARGE_SMOKE, player.getX(), player.getY() + 1, player.getZ(), 80, 0.6, 1.0, 0.6, 0.05);
-		level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 120, 0.6, 1.0, 0.6, 0.3);
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 0.5F);
-
-		// Blind everyone close by so you can slip away.
-		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(8.0), e -> e != player)) {
-			e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
-		}
-
-		player.sendOverlayMessage(Component.literal("☾ The Eclipse Ward breaks your fall into death ☽").withStyle(ChatFormatting.DARK_PURPLE));
-		return false;
 	}
 }

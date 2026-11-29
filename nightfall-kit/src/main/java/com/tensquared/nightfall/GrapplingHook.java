@@ -1,9 +1,7 @@
 package com.tensquared.nightfall;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 import org.jspecify.annotations.Nullable;
@@ -33,13 +31,11 @@ import net.minecraft.world.phys.Vec3;
 public final class GrapplingHook {
 	public static final double RANGE = 48.0;
 	public static final int MAX_PULL_TICKS = 50;
-	public static final int COOLDOWN_TICKS = 15;
 	public static final double PULL_SPEED = 2.2;
 
 	private record Pull(UUID player, ServerLevel level, @Nullable Entity anchorEntity, Vec3 anchorPoint, boolean yankTarget, int startTick) {}
 
 	private static final List<Pull> ACTIVE = new ArrayList<>();
-	private static final Map<UUID, Integer> NEXT_USE = new HashMap<>();
 
 	private GrapplingHook() {}
 
@@ -55,10 +51,7 @@ public final class GrapplingHook {
 			return;
 		}
 
-		MinecraftServer server = player.level().getServer();
-		int now = server.getTickCount();
-		if (now < NEXT_USE.getOrDefault(player.getUUID(), 0)) return;
-		NEXT_USE.put(player.getUUID(), now + COOLDOWN_TICKS);
+		int now = player.level().getServer().getTickCount();
 
 		ServerLevel level = (ServerLevel) player.level();
 		Vec3 eye = player.getEyePosition();
