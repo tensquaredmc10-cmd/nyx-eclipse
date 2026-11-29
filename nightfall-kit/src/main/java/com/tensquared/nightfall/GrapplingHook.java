@@ -23,15 +23,15 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Grappling Hook (held item, right-click, no cooldown).
+ * Grappling Hook (held item, HOLD right-click, no cooldown).
  * - Aim at a block or entity: you are reeled toward it. Your current momentum is kept and added to the pull,
  *   and your fall distance is NOT reset, so you can chain it into a mace smash.
  * - Sneak + right-click an entity: you yank the entity to you instead.
- * - Right-click again while flying to let go (you keep all your speed).
+ * - Let go of right-click to release (you keep all your speed).
  */
 public final class GrapplingHook {
 	public static final double RANGE = 32.0;
-	public static final int MAX_PULL_TICKS = 50;
+	public static final int MAX_PULL_TICKS = 200; // safety limit; normally you release by letting go
 	public static final double PULL_ACCEL = 0.4;     // speed added toward the anchor each tick
 	public static final double MAX_SPEED = 2.4;       // cap so you don't fly into orbit
 	public static final double YANK_SPEED = 1.4;
@@ -44,10 +44,8 @@ public final class GrapplingHook {
 
 	/** Called on the server when the player presses the Grapple key. */
 	public static void fire(ServerPlayer player) {
-		// Second press while hooked = release.
-		if (ACTIVE.removeIf(p -> p.player().equals(player.getUUID()))) {
-			return;
-		}
+		// A new press always replaces the old hook.
+		ACTIVE.removeIf(p -> p.player().equals(player.getUUID()));
 
 		int now = player.level().getServer().getTickCount();
 
@@ -100,6 +98,7 @@ public final class GrapplingHook {
 			ServerPlayer player = server.getPlayerList().getPlayer(pull.player());
 			if (player == null || !player.isAlive() || player.level() != pull.level()) return true;
 			if (now - pull.startTick() > MAX_PULL_TICKS) return true;
+			if (!GrapplingHookItem.isHolding(player)) return true; // released the button
 
 			Entity anchorEntity = pull.anchorEntity();
 			if (anchorEntity != null && (!anchorEntity.isAlive() || anchorEntity.level() != pull.level())) return true;

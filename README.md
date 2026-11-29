@@ -42,7 +42,7 @@ Shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fabric
 | Artifact | Slot | Effect |
 |---|---|---|
 | **Shadow Cloak** | Back | The lower your health, the faster you move and the harder you hit (up to +30% speed and +40% melee damage near death) |
-| **Grappling Hook** | Held item (either hand) | Right-click: hook a block or entity up to 32 blocks away and get pulled to it. Keeps your momentum and doesn't reset fall distance (offhand hook + mainhand mace combo). Sneak + right-click an entity to drag it to you; right-click again to let go. No cooldown |
+| **Grappling Hook** | Held item (either hand) | **Hold** right-click: hook a block or entity up to 32 blocks away and get pulled to it. **Release** to let go; you keep your momentum and fall distance (release, then swing a mainhand mace). Sneak while hooking an entity to drag it to you instead. No cooldown |
 | **Raven Mask** | Face | In the air, tap sneak for a short dash where you look. Adds to your momentum. One dash per jump, recharges on landing |
 | **Shadowmeld Ring** | Ring | Crouch and stay still for 3 s: you turn invisible and mobs within 12 blocks lose track of you. Moving or standing up breaks it |
 | **Hollow Steps** | Shoes | Step up full blocks, +10% speed, +3 blocks safe fall, half fall damage |

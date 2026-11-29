@@ -44,7 +44,7 @@ public class NightfallKit implements ModInitializer {
 		SHADOW_CLOAK = register("shadow_cloak", ShadowCloakItem::new, "Trinket slot: Back",
 				"Below full health you move a little faster", "and hit a little harder (up to +30% / +40%).");
 		GRAPPLING_HOOK = register("grappling_hook", GrapplingHookItem::new, "Hold in either hand (offhand + mace!)",
-				"Right-click: hook a block or entity and fly to it, keeping your momentum.", "Sneak + right-click an entity: drag it to you. Right-click again: let go.");
+				"Hold right-click: hook a block or entity and fly to it.", "Let go to release (momentum kept). Sneak to drag entities to you.");
 		RAVEN_MASK = register("raven_mask", RavenMaskItem::new, "Trinket slot: Face",
 				"In the air, tap sneak to dash where you look.", "Keeps your momentum. Recharges when you land.");
 		SHADOWMELD_RING = register("shadowmeld_ring", ShadowmeldRingItem::new, "Trinket slot: Ring",
