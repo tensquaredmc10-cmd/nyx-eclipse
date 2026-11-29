@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "nightfall_kit",
+  "version": "${version}",
+  "name": "Nightfall Kit",
+  "description": "Shadow-assassin artifacts for Trinkets: Shadow Cloak, Grappling Hook, Assassin's Mask, Eclipse Ward, Hollow Steps and Eye of Nyx.",
+  "authors": ["tensquaredmc10-cmd"],
+  "license": "MIT",
+  "icon": "assets/nightfall_kit/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.tensquared.nightfall.NightfallKit"],
+    "client": ["com.tensquared.nightfall.client.NightfallKitClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~26.1",
+    "java": ">=25",
+    "fabric-api": "*",
+    "trinkets_updated": ">=4.0.0"
+  }
+}

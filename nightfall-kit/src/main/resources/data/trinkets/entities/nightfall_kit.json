@@ -1,0 +1,4 @@
+{
+  "entities": ["player"],
+  "slots": ["chest/back", "chest/necklace", "hand/glove", "hand/ring", "head/face", "feet/shoes"]
+}

@@ -32,3 +32,20 @@ Put the jar in `.minecraft/mods` together with **Fabric API** for 26.1.x and **F
 - `BlackSun.java`: charge time, kill/pull radius, crater size, `DESTROY_TERRAIN` (set to `false` to keep the kill wave but leave the land intact), and `LAYERS_PER_TICK` (lower it if the crater causes lag)
 
 Note: the crater deletes blocks outright, so chests caught in it lose their contents and nothing drops.
+
+---
+
+# Nightfall Kit (in `nightfall-kit/`)
+
+Six shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fabric API and Trinkets Updated 4.0+ for 26.1.
+
+| Artifact | Slot | Effect |
+|---|---|---|
+| **Shadow Cloak** | Back | The lower your health, the faster you move and the harder you hit (up to +100% speed and +150% melee damage near death) |
+| **Grappling Hook** | Glove | Press **G**: hook a block or entity up to 48 blocks away and get reeled to it. Sneak + G on an entity drags it to you. G again lets go |
+| **Assassin's Mask** | Face | Melee hits from behind deal 3x damage |
+| **Eclipse Ward** | Ring | Instead of dying: full heal, invisibility, Resistance V, nearby enemies blinded. Recharges in 90 s |
+| **Hollow Steps** | Shoes | Step up full blocks, +25% speed, no fall damage |
+| **Eye of Nyx** | Necklace | Everything within 48 blocks glows through walls; action bar tracks the nearest player with an arrow |
+
+All are in the Creative "Tools & Utilities" tab and have survival recipes (see `nightfall-kit/src/main/resources/data/nightfall_kit/recipe/`).

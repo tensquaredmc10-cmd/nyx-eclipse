@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "SES",
+    " A "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "E": "minecraft:ender_eye",
+    "A": "minecraft:amethyst_shard"
+  },
+  "result": {
+    "id": "nightfall_kit:eye_of_nyx",
+    "count": 1
+  }
+}

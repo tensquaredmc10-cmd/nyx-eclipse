@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F F",
+    "PBP"
+  ],
+  "key": {
+    "F": "minecraft:feather",
+    "P": "minecraft:phantom_membrane",
+    "B": "minecraft:netherite_boots"
+  },
+  "result": {
+    "id": "nightfall_kit:hollow_steps",
+    "count": 1
+  }
+}

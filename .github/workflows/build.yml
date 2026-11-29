@@ -14,13 +14,17 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew && ./gradlew build --no-daemon
+      - name: Build Nightfall Kit
+        run: ./gradlew -p nightfall-kit build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: nyx-eclipse-mod
-          path: build/libs/*.jar
+          path: |
+            build/libs/*.jar
+            nightfall-kit/build/libs/*.jar
       - name: Publish jar to the dist branch
         run: |
-          mkdir /tmp/dist && cp build/libs/*.jar /tmp/dist/
+          mkdir /tmp/dist && cp build/libs/*.jar nightfall-kit/build/libs/*.jar /tmp/dist/
           rm -f /tmp/dist/*-sources.jar
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"

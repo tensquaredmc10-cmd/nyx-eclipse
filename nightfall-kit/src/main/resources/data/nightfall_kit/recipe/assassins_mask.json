@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NIN",
+    "IEI",
+    " N "
+  ],
+  "key": {
+    "N": "minecraft:netherite_scrap",
+    "I": "minecraft:black_dye",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "nightfall_kit:assassins_mask",
+    "count": 1
+  }
+}
