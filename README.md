@@ -48,4 +48,6 @@ Shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fabric
 | **Hollow Steps** | Shoes | Step up full blocks, +10% speed, +3 blocks safe fall, half fall damage |
 | **Bloodfang Pendant** | Necklace | Melee hits heal you for 10% of the damage dealt |
 
+Each artifact uses a vanilla item's look: Shadow Cloak = elytra, Grappling Hook = fishing rod, Raven Mask = feather, Shadowmeld Ring = echo shard, Hollow Steps = chainmail boots, Bloodfang Pendant = heart of the sea (change it in `assets/nightfall_kit/items/`).
+
 All are in the Creative "Tools & Utilities" tab and have survival recipes (see `nightfall-kit/src/main/resources/data/nightfall_kit/recipe/`).

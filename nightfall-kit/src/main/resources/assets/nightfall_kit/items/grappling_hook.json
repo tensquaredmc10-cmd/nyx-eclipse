@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "nightfall_kit:item/grappling_hook"
+    "model": "minecraft:item/fishing_rod"
   }
 }

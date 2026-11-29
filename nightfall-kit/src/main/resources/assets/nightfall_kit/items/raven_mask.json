@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "nightfall_kit:item/raven_mask"
+    "model": "minecraft:item/feather"
   }
 }
