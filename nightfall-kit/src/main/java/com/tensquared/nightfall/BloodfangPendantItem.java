@@ -6,9 +6,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 
-/** Bloodfang Pendant (necklace slot): your melee hits heal you for 25% of the damage dealt. */
+/** Bloodfang Pendant (necklace slot): your melee hits heal you for 10% of the damage dealt. */
 public class BloodfangPendantItem extends ArtifactItem {
-	public static final float LIFESTEAL = 0.25F;
+	public static final float LIFESTEAL = 0.10F;
 
 	public BloodfangPendantItem(Properties properties) {
 		super(properties);

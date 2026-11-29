@@ -30,11 +30,11 @@ import net.minecraft.world.phys.Vec3;
  * - Right-click again while flying to let go (you keep all your speed).
  */
 public final class GrapplingHook {
-	public static final double RANGE = 48.0;
+	public static final double RANGE = 32.0;
 	public static final int MAX_PULL_TICKS = 50;
-	public static final double PULL_ACCEL = 0.55;     // speed added toward the anchor each tick
-	public static final double MAX_SPEED = 3.2;       // cap so you don't fly into orbit
-	public static final double YANK_SPEED = 1.8;
+	public static final double PULL_ACCEL = 0.4;     // speed added toward the anchor each tick
+	public static final double MAX_SPEED = 2.4;       // cap so you don't fly into orbit
+	public static final double YANK_SPEED = 1.4;
 
 	private record Pull(UUID player, ServerLevel level, @Nullable Entity anchorEntity, Vec3 anchorPoint, boolean yankTarget, int startTick) {}
 

@@ -15,11 +15,11 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Shadow Cloak (back slot): the closer you are to death, the faster you move and the harder you hit.
- * At full health it does nothing; at 1 heart you get up to +100% speed and +150% melee damage.
+ * At full health it does nothing; at 1 heart you get up to +30% speed and +40% melee damage.
  */
 public class ShadowCloakItem extends ArtifactItem {
-	public static final double MAX_SPEED_BONUS = 1.0;   // +100% movement speed at near-zero health
-	public static final double MAX_DAMAGE_BONUS = 1.5;  // +150% attack damage at near-zero health
+	public static final double MAX_SPEED_BONUS = 0.3;   // +30% movement speed at near-zero health
+	public static final double MAX_DAMAGE_BONUS = 0.4;  // +40% attack damage at near-zero health
 
 	private static final Identifier SPEED_ID = Identifier.fromNamespaceAndPath(NightfallKit.MOD_ID, "shadow_cloak_speed");
 	private static final Identifier DAMAGE_ID = Identifier.fromNamespaceAndPath(NightfallKit.MOD_ID, "shadow_cloak_damage");

@@ -19,12 +19,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Shadowmeld Ring (ring slot): crouch and stay still for 1.5 s to melt into the shadows.
+ * Shadowmeld Ring (ring slot): crouch and stay still for 3 s to melt into the shadows.
  * While melded you are invisible and nearby mobs lose track of you. Moving or standing up breaks it.
  */
 public class ShadowmeldRingItem extends ArtifactItem {
-	public static final int MELD_DELAY_TICKS = 30;   // 1.5 s of crouching still
-	public static final double FORGET_RANGE = 24.0;   // mobs this close stop hunting you
+	public static final int MELD_DELAY_TICKS = 60;   // 3 s of crouching still
+	public static final double FORGET_RANGE = 12.0;   // mobs this close stop hunting you
 
 	private static final Map<UUID, Vec3> LAST_POS = new HashMap<>();
 	private static final Map<UUID, Integer> STILL_TICKS = new HashMap<>();

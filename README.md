@@ -41,11 +41,11 @@ Shadow-assassin artifacts for **Trinkets Updated** (Fabric 26.1.x). Needs Fabric
 
 | Artifact | Slot | Effect |
 |---|---|---|
-| **Shadow Cloak** | Back | The lower your health, the faster you move and the harder you hit (up to +100% speed and +150% melee damage near death) |
-| **Grappling Hook** | Held item (either hand) | Right-click: hook a block or entity up to 48 blocks away and get pulled to it. Keeps your current momentum and doesn't reset fall distance, so hold it in your offhand with a mace in your main hand to combo into a smash. Sneak + right-click an entity to drag it to you; right-click again to let go. No cooldown |
-| **Raven Mask** | Face | In the air, tap sneak to dash where you look. Adds to your momentum, doesn't reset fall distance. One dash per jump, recharges on landing |
-| **Shadowmeld Ring** | Ring | Crouch and stay still for 1.5 s: you turn invisible and mobs within 24 blocks lose track of you. Moving or standing up breaks it |
-| **Hollow Steps** | Shoes | Step up full blocks, +25% speed, no fall damage |
-| **Bloodfang Pendant** | Necklace | Melee hits heal you for 25% of the damage dealt |
+| **Shadow Cloak** | Back | The lower your health, the faster you move and the harder you hit (up to +30% speed and +40% melee damage near death) |
+| **Grappling Hook** | Held item (either hand) | Right-click: hook a block or entity up to 32 blocks away and get pulled to it. Keeps your momentum and doesn't reset fall distance (offhand hook + mainhand mace combo). Sneak + right-click an entity to drag it to you; right-click again to let go. No cooldown |
+| **Raven Mask** | Face | In the air, tap sneak for a short dash where you look. Adds to your momentum. One dash per jump, recharges on landing |
+| **Shadowmeld Ring** | Ring | Crouch and stay still for 3 s: you turn invisible and mobs within 12 blocks lose track of you. Moving or standing up breaks it |
+| **Hollow Steps** | Shoes | Step up full blocks, +10% speed, +3 blocks safe fall, half fall damage |
+| **Bloodfang Pendant** | Necklace | Melee hits heal you for 10% of the damage dealt |
 
 All are in the Creative "Tools & Utilities" tab and have survival recipes (see `nightfall-kit/src/main/resources/data/nightfall_kit/recipe/`).

@@ -14,9 +14,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -45,7 +42,7 @@ public class NightfallKit implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		SHADOW_CLOAK = register("shadow_cloak", ShadowCloakItem::new, "Trinket slot: Back",
-				"The closer you are to death, the faster you move", "and the harder you strike.");
+				"Below full health you move a little faster", "and hit a little harder (up to +30% / +40%).");
 		GRAPPLING_HOOK = register("grappling_hook", GrapplingHookItem::new, "Hold in either hand (offhand + mace!)",
 				"Right-click: hook a block or entity and fly to it, keeping your momentum.", "Sneak + right-click an entity: drag it to you. Right-click again: let go.");
 		RAVEN_MASK = register("raven_mask", RavenMaskItem::new, "Trinket slot: Face",
@@ -53,9 +50,9 @@ public class NightfallKit implements ModInitializer {
 		SHADOWMELD_RING = register("shadowmeld_ring", ShadowmeldRingItem::new, "Trinket slot: Ring",
 				"Crouch and stay still to melt into the shadows:", "invisible, and nearby mobs lose track of you.");
 		HOLLOW_STEPS = register("hollow_steps", HollowStepsItem::new, "Trinket slot: Shoes",
-				"Step up full blocks, move 25% faster,", "never take fall damage.");
+				"Step up full blocks, move 10% faster,", "take half fall damage.");
 		BLOODFANG_PENDANT = register("bloodfang_pendant", BloodfangPendantItem::new, "Trinket slot: Necklace",
-				"Your melee hits heal you for 25%", "of the damage they deal.");
+				"Your melee hits heal you for 10%", "of the damage they deal.");
 
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
 			for (Item item : ALL) output.accept(item);
@@ -63,7 +60,6 @@ public class NightfallKit implements ModInitializer {
 
 		ServerTickEvents.END_SERVER_TICK.register(GrapplingHook::tick);
 
-		ServerLivingEntityEvents.ALLOW_DAMAGE.register(NightfallKit::allowDamage);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(BloodfangPendantItem::afterDamage);
 	}
 
@@ -81,12 +77,5 @@ public class NightfallKit implements ModInitializer {
 				.component(DataComponents.LORE, new ItemLore(lore))));
 		ALL.add(item);
 		return item;
-	}
-
-	// ------------------------------------------------------------------
-	// Hollow Steps (no fall damage)
-	// ------------------------------------------------------------------
-	private static boolean allowDamage(LivingEntity target, DamageSource source, float amount) {
-		return !(source.is(DamageTypes.FALL) && ArtifactItem.isWearing(target, HOLLOW_STEPS));
 	}
 }

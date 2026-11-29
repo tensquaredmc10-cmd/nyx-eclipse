@@ -23,8 +23,8 @@ import net.minecraft.world.phys.Vec3;
  * One dash per jump; it recharges when you touch the ground.
  */
 public class RavenMaskItem extends ArtifactItem {
-	public static final double DASH_POWER = 1.5;
-	public static final double MAX_SPEED = 3.2;
+	public static final double DASH_POWER = 0.9;
+	public static final double MAX_SPEED = 2.4;
 
 	private static final Map<UUID, Boolean> WAS_SNEAKING = new HashMap<>();
 	private static final Set<UUID> DASH_USED = new HashSet<>();
